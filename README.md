@@ -14,6 +14,10 @@ Tổng hợp các trang ôn thi học kỳ **2026.1**, chạy trực tiếp trê
    - Link ôn tập: [`/mon/cong-nghe-day-hoc/`](https://dangthuylinh13042006-meo.github.io/on-thi-2026.1/mon/cong-nghe-day-hoc/)
    - Gồm 12 bài học kèm mindmap, trắc nghiệm, phân loại phương tiện và 15 đề tự luận.
 
+3. **Phân tích và Thiết kế Hệ thống (PTTKHT)** *(Đã sẵn sàng)*
+   - Link ôn tập: [`/mon/pttkht/`](https://dangthuylinh13042006-meo.github.io/on-thi-2026.1/mon/pttkht/)
+   - Gồm 12 chương kiến thức, sơ đồ UML, mindmap, chữa đề, thi thử và phiếu thi.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -23,22 +27,12 @@ on-thi-2026.1/
 ├── README.md
 └── mon/
     ├── lich-su-dang/            # Môn 1: Lịch sử Đảng
-    │   ├── .nojekyll
-    │   ├── index.html
-    │   ├── app.js
-    │   ├── art.js
-    │   ├── data.js
-    │   └── grade.js
-    └── cong-nghe-day-hoc/       # Môn 2: Công nghệ dạy học
+    ├── cong-nghe-day-hoc/       # Môn 2: Công nghệ dạy học
+    └── pttkht/                  # Môn 3: Phân tích & Thiết kế Hệ thống
+        ├── .nojekyll
         ├── index.html
-        ├── app.js
-        ├── bai.js
-        ├── cham.js
-        ├── de.js
-        ├── hinh.js
-        ├── meo.css
-        ├── meo.js
-        ├── sodo.js
+        ├── css/
+        ├── js/
         └── README.md
 ```
 
