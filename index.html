@@ -4,37 +4,291 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ôn thi 2026.1</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff5f8, #1f1119);
+      --card: light-dark(#ffffff, #2c1723);
+      --soft: light-dark(#ffe4ee, #3d2030);
+      --line: light-dark(#f6c2d4, #5d3249);
+      --ink: light-dark(#43102c, #ffeaf3);
+      --mut: light-dark(#7d4a64, #dfafc4);
+      --pri: light-dark(#cf1f67, #d63175);
+      --lk: light-dark(#b01856, #ffa3c7);
+      --ok: light-dark(#1f7a45, #7be0a2);
+      --okb: light-dark(#dff7e8, #143220);
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, light-dark(#ffd9e6, #3d182b), transparent 42%),
+        radial-gradient(circle at 88% 90%, light-dark(#fff0d8, #2f1a1e), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, .btn, .badge, .eyebrow {
+      font-family: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px 3px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      color: var(--lk);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--pri);
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--mut);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 24px light-dark(rgba(207, 31, 103, 0.08), rgba(0, 0, 0, 0.25));
+      transition: transform 0.2s var(--bounce), border-color 0.2s ease;
+    }
+
+    .card.live:hover {
+      transform: translateY(-4px);
+      border-color: var(--pri);
+    }
+
+    .card.soon {
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 100vh;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px 1px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.ready {
+      background: var(--okb);
+      color: var(--ok);
+    }
+
+    .badge.pending {
+      background: var(--soft);
+      color: var(--mut);
+    }
+
+    .card h2 {
       margin: 0;
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      color: var(--pri);
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--mut);
+      font-size: 14.5px;
+      line-height: 1.58;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 6px;
+      background: var(--pri);
+      color: #fff;
+      transition: transform 0.16s var(--bounce), filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.disabled {
+      background: var(--soft);
+      color: var(--mut);
+      pointer-events: none;
+    }
+
+    footer {
       text-align: center;
-      padding: 24px;
+      padding: 18px 20px 28px;
+      color: var(--mut);
+      font-size: 13.5px;
     }
-    .card {
-      max-width: 480px;
-      padding: 32px;
-      border-radius: 18px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+
+    footer a {
+      color: var(--lk);
+      text-decoration: none;
     }
-    h1 { margin: 0 0 12px; font-size: 28px; color: #38bdf8; }
-    p { color: #cbd5e1; line-height: 1.6; margin: 8px 0 0; }
-    code { color: #fbbf24; }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 28px 16px 40px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>📚 Ôn thi 2026.1</h1>
-    <p>Trang GitHub Pages đã sẵn sàng!</p>
-    <p>Hãy tải source code (bao gồm file <code>index.html</code>) lên repository để thay thế trang tạm này.</p>
-  </div>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">📚 Học kỳ 2026.1</div>
+      <h1>Ôn thi 2026.1</h1>
+      <p class="subtitle">Chọn môn học bên dưới để bắt đầu ôn tập. Tiến độ học được tự động lưu trên trình duyệt của thiết bị đang dùng.</p>
+    </header>
+
+    <section class="grid" aria-label="Danh sách các môn ôn thi">
+      <!-- Môn 1 -->
+      <article class="card live">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">🐱</div>
+          <span class="badge ready">Đã sẵn sàng</span>
+        </div>
+        <h2>
+          <a href="./mon/lich-su-dang/">Lịch sử Đảng</a>
+        </h2>
+        <p class="desc">
+          Ôn thi tự luận Lịch sử Đảng gồm 9 câu: lộ trình theo ngày thi, học cuốn chiếu từng đoạn, nối cả bài, mindmap, gõ lại từng ý và chấm bài tự động.
+        </p>
+        <div class="meta">
+          <span class="chip">9 câu tự luận</span>
+          <span class="chip">Mindmap</span>
+          <span class="chip">Chấm tự động</span>
+        </div>
+        <a class="btn" href="./mon/lich-su-dang/">Bắt đầu ôn tập →</a>
+      </article>
+
+      <!-- Ô chờ môn tiếp theo -->
+      <article class="card soon">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">📝</div>
+          <span class="badge pending">Đang cập nhật</span>
+        </div>
+        <h2>Các môn tiếp theo</h2>
+        <p class="desc">
+          Các môn học mới trong kỳ 2026.1 sẽ được bổ sung dần vào đây.
+        </p>
+        <span class="btn disabled">Sắp có thêm môn mới</span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Lưu trữ trên <a href="https://github.com/dangthuylinh13042006-meo/on-thi-2026.1" target="_blank" rel="noopener">GitHub Pages · on-thi-2026.1</a>
+  </footer>
 </body>
 </html>
