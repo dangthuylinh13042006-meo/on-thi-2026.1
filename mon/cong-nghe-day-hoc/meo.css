@@ -1,0 +1,7 @@
+.meo{display:block;overflow:visible;max-width:100%;height:auto}.meo [class^=m-]{transform-box:fill-box}
+.m-mat{animation:nhay-mat 4.6s infinite;transform-origin:50% 50%}.m-duoi{animation:vay 2.2s ease-in-out infinite alternate;transform-origin:0 100%}.m-dau{animation:nghieng 5s ease-in-out infinite;transform-origin:50% 90%}
+.m-tai2{animation:tai 5.3s infinite;transform-origin:30% 100%}.m-tho{animation:tho 3.4s ease-in-out infinite;transform-origin:50% 100%}.m-tay{animation:chi 1.8s ease-in-out infinite alternate;transform-origin:0 100%}.m-nhay{animation:nhay .8s cubic-bezier(.3,0,.5,1) infinite alternate}
+.m-z{animation:bay-z 3s ease-in-out infinite}.m-z2{animation-delay:.8s}
+@keyframes nhay-mat{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes vay{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}@keyframes nghieng{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(6deg)}}
+@keyframes tai{0%,88%,94%,100%{transform:rotate(0)}91%,97%{transform:rotate(12deg)}}@keyframes tho{50%{transform:scale(1.02,1.045)}}@keyframes chi{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}@keyframes nhay{to{transform:translateY(-14px)}}@keyframes bay-z{0%{opacity:0;transform:translateY(8px)}40%,70%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.meo *{animation:none!important}}
