@@ -12,7 +12,7 @@ Tổng hợp các trang ôn thi học kỳ **2026.1**, chạy trực tiếp trê
 
 2. **Công nghệ dạy học** *(Đã sẵn sàng)*
    - Link ôn tập: [`/mon/cong-nghe-day-hoc/`](https://dangthuylinh13042006-meo.github.io/on-thi-2026.1/mon/cong-nghe-day-hoc/)
-   - Gồm 12 bài học kèm mindmap, trắc nghiệm, phân loại phương tiện và 15 đề tự luận.
+   - Gồm 11 bài học (đã bỏ chương 4) kèm 75 hình từ slide của thầy, mindmap, trắc nghiệm, phân loại phương tiện và 17 đề tự luận.
 
 3. **Phân tích và Thiết kế Hệ thống (PTTKHT)** *(Đã sẵn sàng)*
    - Link ôn tập: [`/mon/pttkht/`](https://dangthuylinh13042006-meo.github.io/on-thi-2026.1/mon/pttkht/)
